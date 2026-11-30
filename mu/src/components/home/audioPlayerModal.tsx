@@ -61,6 +61,7 @@ interface AudioPlayerModalProps {
   id: string;
   handleId: (id: string) => void;
   onFavouriteChange?: (trackId: string, favourite: boolean) => void;
+  onCountChange?: (trackId: string, action: "play" | "skip") => void;
 }
 
 const url_fresh_ms = 50 * 60 * 1000;
@@ -82,6 +83,7 @@ function AudioPlayerModal({
   id,
   handleId,
   onFavouriteChange,
+  onCountChange,
 }: AudioPlayerModalProps) {
   const { maskStatus, toggleMask } = useMask();
   const { eqValues, pan, useCompressor } = useAudioEq();
@@ -122,6 +124,7 @@ function AudioPlayerModal({
   const volumeRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
   const lastLoadedIdRef = useRef<string | null>(null);
+  const onCountChangeRef = useRef(onCountChange);
   const isAppleWebkit = useAppleWebkit();
   const currentTrackId = audioList[currentAudioIndex]?.id;
   const [playbackRate, setPlaybackRate] = useState<number>(1);
@@ -143,6 +146,10 @@ function AudioPlayerModal({
   const endDrag = () => {
     isDraggingRef.current = false;
   };
+
+  useEffect(() => {
+    onCountChangeRef.current = onCountChange;
+  }, [onCountChange]);
 
   useEffect(() => {
     selectedCategoryRef.current = selectedCategory;
@@ -528,6 +535,7 @@ function AudioPlayerModal({
         const response = await updateSkipPlayCount(id, action);
         if (!response.success)
           throw new Error(response.message || "Failed to update skip count");
+        onCountChangeRef.current?.(id, action);
       } catch (error) {
         alert("An error occurred while updating skip count.");
       }
@@ -927,13 +935,13 @@ function AudioPlayerModal({
       };
       return newList;
     });
-     onFavouriteChange?.(trackId, newFavoriteStatus);
+    onFavouriteChange?.(trackId, newFavoriteStatus);
     try {
       await updateSong(trackId, { favourite: newFavoriteStatus });
     } catch (error) {
       alert("Failed to update favorite status.");
       setIsFavorite(!newFavoriteStatus);
-       onFavouriteChange?.(trackId, !newFavoriteStatus);
+      onFavouriteChange?.(trackId, !newFavoriteStatus);
       setAudioList((prev) => {
         const newList = [...prev];
         newList[currentAudioIndex] = {

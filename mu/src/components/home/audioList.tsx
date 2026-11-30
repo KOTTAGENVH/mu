@@ -191,6 +191,27 @@ function AudioList() {
     [],
   );
 
+  const handleCountChange = useCallback(
+    (trackId: string, action: "play" | "skip") => {
+      setAllAudio((prev) =>
+        prev
+          ? prev.map((a) =>
+              a.id !== trackId
+                ? a
+                : action === "play"
+                  ? {
+                      ...a,
+                      playCount: (a.playCount ?? 0) + 1,
+                      lastPlayedAt: new Date().toISOString(),
+                    }
+                  : { ...a, skipCount: (a.skipCount ?? 0) + 1 },
+            )
+          : prev,
+      );
+    },
+    [],
+  );
+
   const maxEngagement = useMemo(
     () =>
       Math.max(
@@ -454,6 +475,7 @@ function AudioList() {
         id={id!}
         handleId={(id) => setId(id)}
         onFavouriteChange={handleFavouriteChange} //callback function pass the whole func to via prop to child
+        onCountChange={handleCountChange}
       />
     </div>
   );

@@ -284,7 +284,7 @@ function SessionInsightsCard() {
                     {assessment.recentFailures} failed sign in
                     {assessment.recentFailures === 1 ? "" : "'s"} recently
                     {assessment.failuresBeforeLastSuccess > 0 &&
-                      `, ${assessment.failuresBeforeLastSuccess} right before your last successful sign-in`}
+                      `, ${assessment.failuresBeforeLastSuccess} right before your last successful sign in`}
                     .
                   </>
                 ) : (
