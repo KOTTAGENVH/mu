@@ -5,6 +5,7 @@ const nextConfig = {
   //   return config;
   // },
   productionBrowserSourceMaps: false,
+  agentRules: false,
   async headers() {
     return [
       {
