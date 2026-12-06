@@ -151,7 +151,10 @@ export async function GET(req: Request) {
     const validationResult = await validateCookie(req);
     if (validationResult.valid) {
       return NextResponse.json({ success: true, message: "authenticated" });
-    } else if (userCount === 0 || !userVerified) {
+    } else if (
+      (userCount === 0 || !userVerified) &&
+      process.env.ALLOW_TOTP_SETUP === "true"
+    ) {
       const secret = generateSecret();
       const email = process.env.EMAIL || "";
       if (!email) {
