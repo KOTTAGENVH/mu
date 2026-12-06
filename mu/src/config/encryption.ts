@@ -1,26 +1,31 @@
 import crypto from "crypto";
 
-const encryprion_key = process.env.ENCRYPTION_KEY || "";
-const iv_length = 16; //16 bytes
+const encryption_key = process.env.ENCRYPTION_KEY || "";
+const iv_length = 12;
+const tag_length = 16;
 
 export function encrypt(text: string): string {
-  if (!encryprion_key) {
+  if (!encryption_key) {
     throw new Error("ENCRYPTION_KEY is missing");
   }
-
-  if (encryprion_key.length !== 64) {
-    throw new Error("Invalid ENCRYPTION_KEY length. It must be 32 bytes.");
+  if (!/^[0-9a-fA-F]{64}$/.test(encryption_key)) {
+    throw new Error(
+      "Invalid ENCRYPTION_KEY. It must be 64 hex characters (32 bytes).",
+    );
   }
 
-  const iv = crypto.randomBytes(iv_length); //Initialization vector(similar to salt)
+  const key = Buffer.from(encryption_key, "hex");
+  const iv = crypto.randomBytes(iv_length);
 
-  const keyBuffer = Buffer.from(encryprion_key, "hex");
-  const cipher = crypto.createCipheriv("aes-256-cbc", keyBuffer, iv);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv, {
+    authTagLength: tag_length,
+  });
 
-  let encrypted = cipher.update(text);
-  encrypted = Buffer.concat([encrypted, cipher.final()]);
+  const encrypted = Buffer.concat([
+    cipher.update(text, "utf8"),
+    cipher.final(),
+  ]);
+  const tag = cipher.getAuthTag();
 
-  return iv.toString("hex") + ":" + encrypted.toString("hex");
+  return [iv, tag, encrypted].map((b) => b.toString("hex")).join(":");
 }
-
-
