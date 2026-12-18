@@ -1,6 +1,6 @@
 import dbConnect from "@/config/dbConnect";
 import Session from "@/models/session";
-import { serialize } from "cookie";
+import { stringifySetCookie } from "cookie";
 import { sign } from "jsonwebtoken";
 import crypto from "crypto";
 import { encrypt } from "@/config/encryption";
@@ -39,7 +39,9 @@ export async function CookieGenerator(email: string, ip?: string) {
 
     const encryptedToken = encrypt(token);
 
-    const serialized = serialize(cookieName, encryptedToken, {
+    const serialized = stringifySetCookie({
+      name: cookieName,
+      value: encryptedToken,
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",

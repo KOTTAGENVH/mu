@@ -1,5 +1,5 @@
 import { verify, JwtPayload } from "jsonwebtoken";
-import { parse } from "cookie";
+import { parseCookie } from "cookie";
 import dbConnect from "@/config/dbConnect";
 import Session from "@/models/session";
 import { decrypt } from "@/config/decryption";
@@ -38,7 +38,7 @@ export async function validateCookie(
       return { valid: false, error: "No cookies present" };
     }
 
-    const cookies = parse(cookieHeader);
+    const cookies = parseCookie(cookieHeader);
     const encryptedToken = cookies[cookieName];
     if (!encryptedToken) {
       return { valid: false, error: "No token found" };

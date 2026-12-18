@@ -1,8 +1,6 @@
+@import "tailwindcss";
 @import "../css/header.css";
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@config "../../tailwind.config.ts";
 
 :root {
   --background: #ffffff;

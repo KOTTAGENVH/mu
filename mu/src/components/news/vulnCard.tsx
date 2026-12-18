@@ -56,6 +56,9 @@ function asPlainText(item: VulnItem): string {
 export function VulnRow({ item, index }: { item: VulnItem; index: number }) {
   const severity = item.cvss?.severity ?? "none";
   const [copied, setCopied] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const text = item.title ?? item.description;
+  const isLong = (text?.length ?? 0) > 160;
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -120,12 +123,28 @@ export function VulnRow({ item, index }: { item: VulnItem; index: number }) {
           </p>
         )}
 
-        {(item.title || item.description) && (
-          <p
-            className={`${roboto.className} mt-1 text-xs text-black/50 dark:text-white/50 line-clamp-2`}
-          >
-            {item.title ?? item.description}
-          </p>
+        {text && (
+          <>
+            <p
+              className={`${roboto.className} mt-1 text-xs text-black/50 dark:text-white/50 ${
+                expanded ? "" : "line-clamp-2"
+              }`}
+            >
+              {text}
+            </p>
+            {isLong && (
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-expanded={expanded}
+                className="mt-1 p-0 border-none bg-transparent cursor-pointer rounded
+                  text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+              >
+                {expanded ? "Show less" : "Show more"}
+              </button>
+            )}
+          </>
         )}
 
         {item.kevDueDate && (

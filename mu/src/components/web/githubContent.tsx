@@ -1,9 +1,9 @@
-import { Github } from "lucide-react";
+import { GitFork  } from "lucide-react";
 
 export function GitHubContent({ hovered }: { hovered?: boolean }) {
   return (
     <>
-      <Github
+      <GitFork 
         size={26}
         style={{
           flexShrink: 0,
