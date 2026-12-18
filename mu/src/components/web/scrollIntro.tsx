@@ -24,7 +24,7 @@ const quotes = [
   "No ads. No tracking.",
   "Plays what you actually like.",
   "Smart search, instant finds.",
-  "Add you wishlist, download later.",
+  "Add your wishlist, download later.",
   "Your categories. Your flow.",
   "Virtual Microphone.",
   "Latest News.",
@@ -33,16 +33,6 @@ const quotes = [
   "Stats you can see. Storage you control.",
   "Private by design.",
 ];
-
-declare global {
-  interface Window {
-    requestIdleCallback: (
-      callback: IdleRequestCallback,
-      options?: IdleRequestOptions,
-    ) => number;
-    cancelIdleCallback: (handle: number) => void;
-  }
-}
 
 function pad5(n: number) {
   return String(n).padStart(5, "0");
@@ -358,6 +348,7 @@ export default function ScrollIntro() {
             }}
           >
             <div
+              className="responsive-text-content"
               style={{
                 maxWidth: 920,
                 width: "100%",
