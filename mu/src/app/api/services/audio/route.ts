@@ -6,7 +6,7 @@ import { s3Client } from "@/lib/r2";
 import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import Category from "@/models/category";
 import { isAllowed } from "@/helper/origin_helper";
-import { PipelineStage, FilterQuery } from "mongoose";
+import { PipelineStage, QueryFilter } from "mongoose";
 import Activity, { ActionType, ActivityType } from "@/models/activity";
 import { generateId } from "@/helper/uniqueIdGenerator";
 
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
         uploads: [],
       });
 
-    const filters: FilterQuery<typeof Upload> = {};
+    const filters: QueryFilter<any> = {};
 
     // Category
     if (category) {
@@ -254,7 +254,7 @@ export async function POST(req: Request) {
       });
     }
 
-    const query: FilterQuery<typeof Upload> = { ...filters };
+    const query: QueryFilter<any> = { ...filters };
 
     if (search) {
       const safe = escapeRegex(search);
