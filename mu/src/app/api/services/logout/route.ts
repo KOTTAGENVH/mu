@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { serialize, parse } from "cookie";
+import { stringifySetCookie, parseCookie } from "cookie";
 import { validateCookie } from "../cookieValidator/validateCookie";
 import { isAllowed } from "@/helper/origin_helper";
 import Session from "@/models/session";
@@ -47,7 +47,7 @@ export async function GET(req: Request) {
         await logAuthEvent(AuthEvent.LOGOUT_ALL);
       } else {
         const cookieHeader = req.headers.get("cookie") || "";
-        const token = parse(cookieHeader)[cookieName];
+        const token = parseCookie(cookieHeader)[cookieName];
         if (token) {
           const decoded = validationResult.decoded;
           if (decoded && typeof decoded !== "string" && decoded.sessionId) {
@@ -61,7 +61,9 @@ export async function GET(req: Request) {
     }
 
     // Set the cookie with an expired date to remove it
-    const expiredCookie = serialize(cookieName, "", {
+    const expiredCookie = stringifySetCookie({
+      name: cookieName,
+      value: "",
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
