@@ -1055,10 +1055,10 @@ function AudioPlayerModal({
                       className={`${roboto.className} text-xs text-black/50 dark:text-white/50 truncate cursor-default`}
                     >
                       {artistName || "Unknown Artist"}
+                      {categoryName && (
+                        <span className="text-black/30 dark:text-white/30"> · {categoryName}</span>
+                      )}
                     </p>
-                    {categoryName && (
-                      <span className="text-black/30 dark:text-white/30"> · {categoryName}</span>
-                    )}
                   </div>
                 </>
               )}
@@ -1222,8 +1222,8 @@ function AudioPlayerModal({
                         setCategoryListClicked(false);
                       }}
                       className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer ${!selectedCategory
-                          ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
-                          : "text-black dark:text-white"
+                        ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
+                        : "text-black dark:text-white"
                         }`}
                     >
                       All
@@ -1237,8 +1237,8 @@ function AudioPlayerModal({
                           setCategoryListClicked(false);
                         }}
                         className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer ${selectedCategory === cat.id
-                            ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
-                            : "text-black dark:text-white"
+                          ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
+                          : "text-black dark:text-white"
                           }`}
                       >
                         {cat.name}
@@ -1604,8 +1604,8 @@ function AudioPlayerModal({
             >
               <Heart
                 className={`w-4 h-4 transition-all duration-200 ${isFavorite
-                    ? "text-red-500 fill-red-500 scale-110"
-                    : "text-black/30 dark:text-white/70"
+                  ? "text-red-500 fill-red-500 scale-110"
+                  : "text-black/30 dark:text-white/70"
                   }`}
               />
             </ControlBtn>
