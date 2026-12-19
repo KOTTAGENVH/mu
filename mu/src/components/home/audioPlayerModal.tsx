@@ -269,16 +269,16 @@ function AudioPlayerModal({
 
     try {
       source.disconnect();
-    } catch (e) {}
+    } catch (e) { }
     try {
       lastFilter.disconnect();
-    } catch (e) {}
+    } catch (e) { }
     try {
       compressor.disconnect();
-    } catch (e) {}
+    } catch (e) { }
     try {
       panner.disconnect();
-    } catch (e) {}
+    } catch (e) { }
 
     if (useCompressor) {
       source.connect(compressor);
@@ -291,7 +291,7 @@ function AudioPlayerModal({
     if (analyserRef.current) {
       try {
         analyserRef.current.disconnect();
-      } catch {}
+      } catch { }
       panner.connect(analyserRef.current);
       analyserRef.current.connect(audioCtxRef.current.destination);
     } else {
@@ -462,7 +462,7 @@ function AudioPlayerModal({
     if (pause) {
       try {
         el.pause();
-      } catch {}
+      } catch { }
       return () => {
         cancelled = true;
       };
@@ -624,7 +624,7 @@ function AudioPlayerModal({
       const id = audioListRef.current[currentAudioIndex]?.id;
       if (id && lastCountedTrackIdRef.current !== id) {
         lastCountedTrackIdRef.current = id;
-        handleSkipPlayCount(id, "play").catch(() => {});
+        handleSkipPlayCount(id, "play").catch(() => { });
       }
     };
     const onDurationChange = () => setDuration(el.duration || 0);
@@ -681,11 +681,11 @@ function AudioPlayerModal({
     const el = audioRef.current;
     if (el && typeof el.currentTime === "number" && el.currentTime > 5) {
       el.currentTime = 0;
-      el.play().catch(() => {});
+      el.play().catch(() => { });
       setPause(false);
       return;
     }
-    el?.play().catch(() => {});
+    el?.play().catch(() => { });
     setPause(false);
     const nextIdx =
       currentAudioIndex === 0 ? audioList.length - 1 : currentAudioIndex - 1;
@@ -701,7 +701,7 @@ function AudioPlayerModal({
     if (currentTrackId) handleId(currentTrackId);
     if (audioCtxRef.current && audioCtxRef.current.state === "suspended")
       audioCtxRef.current.resume();
-    if (pause) el.play().catch(() => {});
+    if (pause) el.play().catch(() => { });
     else el.pause();
     setPause((prev) => !prev);
   };
@@ -789,11 +789,11 @@ function AudioPlayerModal({
           if (recoveryTimeRef.current !== null) {
             try {
               el.currentTime = recoveryTimeRef.current;
-            } catch {}
+            } catch { }
             recoveryTimeRef.current = null;
           }
           if (audioCtxRef.current?.state === "suspended") {
-            audioCtxRef.current.resume().catch(() => {});
+            audioCtxRef.current.resume().catch(() => { });
           }
 
           el.play()
@@ -1057,14 +1057,7 @@ function AudioPlayerModal({
                       {artistName || "Unknown Artist"}
                     </p>
                     {categoryName && (
-                      <span
-                        className={`${roboto.className} pointer-events-none absolute left-0 bottom-full mb-1 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-[10px]
-        bg-zinc-800 text-white dark:bg-zinc-100 dark:text-black shadow-lg
-        opacity-0 translate-y-1 transition-all duration-150
-        group-hover:opacity-100 group-hover:translate-y-0`}
-                      >
-                        {categoryName}
-                      </span>
+                      <span className="text-black/30 dark:text-white/30"> · {categoryName}</span>
                     )}
                   </div>
                 </>
@@ -1168,11 +1161,10 @@ function AudioPlayerModal({
                 disabled={isLoading || isBuffering || audioList.length === 0}
                 onClick={handleAudio}
                 className={`w-12 h-12 rounded-full flex items-center justify-center border-none transition-all
-            ${
-              isLoading || isBuffering || audioList.length === 0
-                ? "opacity-40 bg-white/10"
-                : "bg-gray-100 dark:bg-gray-800 active:scale-95"
-            }`}
+            ${isLoading || isBuffering || audioList.length === 0
+                    ? "opacity-40 bg-white/10"
+                    : "bg-gray-100 dark:bg-gray-800 active:scale-95"
+                  }`}
               >
                 {isLoading || isBuffering ? (
                   <Loader2 className="w-5 h-5 animate-spin text-black dark:text-white" />
@@ -1229,11 +1221,10 @@ function AudioPlayerModal({
                         fetchStreamAudio(true, "");
                         setCategoryListClicked(false);
                       }}
-                      className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer ${
-                        !selectedCategory
+                      className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer ${!selectedCategory
                           ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
                           : "text-black dark:text-white"
-                      }`}
+                        }`}
                     >
                       All
                     </button>
@@ -1245,11 +1236,10 @@ function AudioPlayerModal({
                           fetchStreamAudio(true, cat.id);
                           setCategoryListClicked(false);
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer ${
-                          selectedCategory === cat.id
+                        className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer ${selectedCategory === cat.id
                             ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
                             : "text-black dark:text-white"
-                        }`}
+                          }`}
                       >
                         {cat.name}
                       </button>
@@ -1392,10 +1382,9 @@ function AudioPlayerModal({
                 disabled={isLoading || isBuffering || audioList.length === 0}
                 onClick={handleAudio}
                 className={`relative inline-flex items-center justify-center w-14 h-14 rounded-full border-none cursor-pointer outline-none transition-all duration-150 ease-out focus-none
-                  ${
-                    isLoading || isBuffering || audioList.length === 0
-                      ? "opacity-40 cursor-not-allowed bg-white/10 dark:bg-black/10"
-                      : "bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700"
+                  ${isLoading || isBuffering || audioList.length === 0
+                    ? "opacity-40 cursor-not-allowed bg-white/10 dark:bg-black/10"
+                    : "bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700"
                   }`}
               >
                 {isLoading || isBuffering ? (
@@ -1552,10 +1541,9 @@ function AudioPlayerModal({
                       setCategoryListClicked(false);
                     }}
                     className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer transition-colors duration-150       
-                      ${
-                        !selectedCategory
-                          ? "bg-blue-100 text-blue-700 font-medium dark:bg-blue-900/50 dark:text-blue-300"
-                          : "text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
+                      ${!selectedCategory
+                        ? "bg-blue-100 text-blue-700 font-medium dark:bg-blue-900/50 dark:text-blue-300"
+                        : "text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
                       }`}
                   >
                     All
@@ -1574,11 +1562,10 @@ function AudioPlayerModal({
                           setCategoryListClicked(false);
                         }}
                         className={`px-3 py-1.5 rounded-xl text-sm text-left border-none cursor-pointer transition-colors duration-150
-                              ${
-                                selectedCategory === cat.id
-                                  ? "bg-blue-100 text-blue-700 font-medium dark:bg-blue-900/50 dark:text-blue-300"
-                                  : "text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
-                              }`}
+                              ${selectedCategory === cat.id
+                            ? "bg-blue-100 text-blue-700 font-medium dark:bg-blue-900/50 dark:text-blue-300"
+                            : "text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
+                          }`}
                       >
                         {cat.name}
                       </button>
@@ -1616,11 +1603,10 @@ function AudioPlayerModal({
               active={isFavorite}
             >
               <Heart
-                className={`w-4 h-4 transition-all duration-200 ${
-                  isFavorite
+                className={`w-4 h-4 transition-all duration-200 ${isFavorite
                     ? "text-red-500 fill-red-500 scale-110"
                     : "text-black/30 dark:text-white/70"
-                }`}
+                  }`}
               />
             </ControlBtn>
           </div>
