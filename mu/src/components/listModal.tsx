@@ -4,6 +4,7 @@ import {
   getWishlists,
   deleteWishlist,
 } from "@/app/api/client/services/list/api";
+import { copyWithAutoClear } from "@/lib/wishlist/secureClipboard";
 
 interface WishList {
   id: string;
@@ -78,11 +79,14 @@ export default function WishListMoadal({ handleClose }: WishListModalProps) {
     [fetchWishLists],
   );
 
-  const handleCopy = (id: string, name: string) => {
-    navigator.clipboard.writeText(name);
-
-    setIsCopied(id);
-    setTimeout(() => setIsCopied(""), 2000);
+  const handleCopy = async (id: string, text: string) => {
+    try {
+      await copyWithAutoClear(text);
+      setIsCopied(id);
+      setTimeout(() => setIsCopied(""), 2000);
+    } catch {
+      alert("Couldn't copy. Please try again.");
+    }
   };
 
   const filteredLists = useMemo(() => {
@@ -94,9 +98,8 @@ export default function WishListMoadal({ handleClose }: WishListModalProps) {
 
   return (
     <div
-      className={`fixed z-50 inset-0 overflow-y-auto transition-all duration-300 ${
-        isVisible ? "opacity-100" : "opacity-0"
-      }`}
+      className={`fixed z-50 inset-0 overflow-y-auto transition-all duration-300 ${isVisible ? "opacity-100" : "opacity-0"
+        }`}
     >
       <div
         className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-300"
@@ -104,9 +107,8 @@ export default function WishListMoadal({ handleClose }: WishListModalProps) {
       />
       <div className="flex items-center justify-center min-h-screen p-4">
         <div
-          className={`relative w-full max-w-md transform transition-all duration-300 ${
-            isVisible ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
-          }`}
+          className={`relative w-full max-w-md transform transition-all duration-300 ${isVisible ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+            }`}
           role="dialog"
           aria-modal="true"
         >
